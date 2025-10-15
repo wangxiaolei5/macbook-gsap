@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>纯CSS Flexbox 和 响应式测试</title>
+    <style>
+        /* 基本样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        h2 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .test-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        /* Flexbox测试样式 */
+        .flex-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .color-box {
+            width: 64px;
+            height: 64px;
+        }
+        
+        .red {
+            background-color: #ef4444;
+        }
+        
+        .blue {
+            background-color: #3b82f6;
+        }
+        
+        .green {
+            background-color: #10b981;
+        }
+        
+        /* 响应式网格测试样式 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .grid-item {
+            padding: 1rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .yellow {
+            background-color: #f59e0b;
+        }
+        
+        .purple {
+            background-color: #8b5cf6;
+        }
+        
+        .pink {
+            background-color: #ec4899;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>纯CSS Flexbox 和 响应式布局测试</h1>
+        
+        <!-- Flexbox测试 -->
+        <div class="test-section">
+            <h2>Flexbox 行布局测试</h2>
+            <div class="flex-container">
+                <div class="color-box red"></div>
+                <div class="color-box blue"></div>
+                <div class="color-box green"></div>
+            </div>
+        </div>
+        
+        <!-- 响应式网格测试 -->
+        <div class="test-section">
+            <h2>响应式网格测试（调整浏览器窗口大小查看）</h2>
+            <div class="grid-container">
+                <div class="grid-item yellow">列 1</div>
+                <div class="grid-item purple">列 2</div>
+                <div class="grid-item pink">列 3</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

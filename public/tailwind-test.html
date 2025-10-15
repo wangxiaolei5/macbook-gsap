@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS 直接测试</title>
+    <!-- 直接使用CDN引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // 配置Tailwind
+        tailwind.config = {
+            theme: {
+                extend: {}
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-8 text-center">Tailwind CSS CDN 测试</h1>
+        
+        <!-- 基本样式测试 -->
+        <div class="mb-8 p-6 bg-white rounded-lg shadow">
+            <h2 class="text-xl font-semibold mb-4">基本颜色测试</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 bg-red-500 text-white rounded">红色背景</div>
+                <div class="p-4 bg-blue-500 text-white rounded">蓝色背景</div>
+            </div>
+        </div>
+        
+        <!-- Flexbox测试 -->
+        <div class="mb-8 p-6 bg-white rounded-lg shadow">
+            <h2 class="text-xl font-semibold mb-4">Flexbox 测试</h2>
+            <div class="flex justify-between items-center">
+                <div class="bg-green-500 w-16 h-16"></div>
+                <div class="bg-yellow-500 w-16 h-16"></div>
+                <div class="bg-purple-500 w-16 h-16"></div>
+            </div>
+        </div>
+        
+        <!-- 响应式测试 -->
+        <div class="mb-8 p-6 bg-white rounded-lg shadow">
+            <h2 class="text-xl font-semibold mb-4">响应式测试（调整窗口大小查看）</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="bg-pink-400 p-4 text-center">列 1</div>
+                <div class="bg-cyan-400 p-4 text-center">列 2</div>
+                <div class="bg-emerald-400 p-4 text-center">列 3</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
