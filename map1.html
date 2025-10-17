@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全国各省TNM分期评估率热力地图</title>
+    <!-- 引入ECharts和中国地图JSON数据 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts/map/js/china.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        #map-container {
+            width: 100%;
+            height: 800px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+        .legend-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div id="map-container"></div>
+
+    <script type="text/javascript">
+        // 初始化ECharts实例
+        var myChart = echarts.init(document.getElementById('map-container'));
+
+        // 1. 全国TNM分期评估率数据（百分比值）
+        var lungCancerData = [
+            { name: '广西', value: 85.6 },
+            { name: '安徽', value: 78.2 },
+            { name: '云南', value: 75.3 },
+            { name: '贵州', value: 65.8 },
+            { name: '浙江', value: 82.1 },
+            { name: '广东', value: 88.7 },
+            { name: '重庆', value: 80.5 },
+            { name: '湖北', value: 76.9 },
+            { name: '内蒙古', value: 62.4 },
+            { name: '江西', value: 70.1 },
+            { name: '北京', value: 91.3 },
+            { name: '河南', value: 77.6 },
+            { name: '青海', value: 58.9 },
+            { name: '黑龙江', value: 60.2 },
+            { name: '湖南', value: 79.8 },
+            { name: '天津', value: 86.5 },
+            { name: '山西', value: 68.7 },
+            { name: '四川', value: 77.3 },
+            { name: '甘肃', value: 63.5 },
+            { name: '福建', value: 73.9 },
+            { name: '河北', value: 69.4 },
+            { name: '江苏', value: 83.6 },
+            { name: '上海', value: 92.1 },
+            { name: '新疆', value: 64.2 },
+            { name: '山东', value: 71.5 },
+            { name: '辽宁', value: 74.8 },
+            { name: '宁夏', value: 61.3 },
+            { name: '吉林', value: 66.7 },
+            { name: '陕西', value: 67.9 },
+            { name: '海南', value: 69.2 },
+            { name: '西藏', value: 55.0 },
+            { name: '新疆生产建设兵团', value: 62.8 },
+            { name: '香港', value: 88.0 },
+            { name: '澳门', value: 89.5 },
+            { name: '台湾', value: 87.2 },
+            { name: '南海诸岛', value: 75.0 }
+        ];
+
+        // 2. 数据分层配置（按百分比值定义阶梯，配色对应图片#F2EBE5至#4E70AF）
+        var visualMapConfig = {
+            show: true, // 确保图例显示
+            min: 50,
+            max: 100,
+            splitNumber: 6, // 6个分层
+            range: [50, 60, 70, 80, 90, 95, 100],
+            calculable: true, // 启用可计算功能，使图例显示数值
+            inRange: {
+                color: [
+ 		            '#4E70AF', // 第六层：50-60%
+                    '#7091C7', // 第五层：60-70%
+                    '#9EBCDB', // 第四层：70-80%
+                    '#C8D6E7', // 第三层：80-90%
+                    '#E8EDF1', // 第二层：90-95%
+                    '#F2EBE5', // 第一层：95%以上
+                ]
+            },
+            text: ['规范率（%）', ''],
+            textStyle: {
+                fontSize: 12,
+                color: '#333'
+            },
+            formatter: function(value) {
+                // 自定义图例标签显示（匹配要求的分层名称）
+                if (value >= 95) return '95%以上';
+                if (value >= 90) return '90-95%';
+                if (value >= 80) return '80-90%';
+                if (value >= 70) return '70-80%';
+                if (value >= 60) return '60-70%';
+                if (value >= 50) return '50-60%';
+                if ([undefined, null, NaN, '--', ''].includes(value)) return '--';
+            },
+            orient: 'vertical',
+            left: 20,
+            top: 'center'
+        };
+
+        // 3. 地图配置项
+        var option = {
+            title: {
+                text: '全国各省TNM分期评估率热力地图',
+                subtext: '数据来源：全国各省TNM分期评估率各省统计',
+                left: 'center',
+                textStyle: {
+                    fontSize: 20,
+                    fontWeight: 'bold',
+                    color: '#333'
+                },
+                subtextStyle: {
+                    fontSize: 14,
+                    color: '#666'
+                },
+                padding: [20, 0, 20, 0]
+            },
+            tooltip: {
+                trigger: 'item',
+                formatter: function(params) {
+                    // 确保正确显示数值
+                    let displayValue = params.value;
+                    // 处理无效值
+                    if (displayValue === undefined || displayValue === null || isNaN(displayValue)) {
+                        displayValue = '--';
+                    } else if (typeof displayValue === 'number') {
+                        // 对于数字类型，保留一位小数
+                        displayValue = displayValue.toFixed(1);
+                    }
+                    return `<b>${params.name}</b><br/>TNM分期评估率：${displayValue} %`;
+                },
+                backgroundColor: 'rgba(255,255,255,0.9)',
+                borderColor: '#ddd',
+                borderWidth: 1,
+                textStyle: {
+                    color: '#333'
+                },
+                padding: 10,
+                borderRadius: 4
+            },
+            visualMap: visualMapConfig,
+            series: [
+                {
+                    name: 'TNM分期评估率',
+                    type: 'map',
+                    mapType: 'china', // 使用中国地图
+                    roam: true, // 支持鼠标缩放和平移
+                    label: {
+                        show: true, // 显示省份名称
+                        fontSize: 10,
+                        color: '#333'
+                    },
+                    emphasis: {
+                        label: {
+                            color: '#fff',
+                            fontSize: 12,
+                            fontWeight: 'bold'
+                        },
+                        itemStyle: {
+                            areaColor: '#389BB7',
+                            borderWidth: 1,
+                            borderColor: '#fff'
+                        }
+                    },
+                    data: lungCancerData,
+                    // 配置数据标签（在省份上显示患者数）
+                    itemStyle: {
+                        borderWidth: 0.5,
+                        borderColor: '#ccc'
+                    },
+                    // 自定义数据标签显示
+                    labelLayout: {
+                        hideOverlap: false
+                    },
+                    // 为每个省份添加数值标签
+                    emphasis: {
+                        label: {
+                            show: true,
+                            color: '#fff'
+                        },
+                        itemStyle: {
+                            areaColor: '#4E70AF'
+                        }
+                    },
+                    // 显示数据标签（TNM分期评估率）
+                    label: {
+                        show: true,
+                        formatter: function(params) {
+                            // 确保正确显示数值，添加百分比符号
+                            let displayValue = params.value;
+                            // 处理无效值
+                            if (displayValue === undefined || displayValue === null || isNaN(displayValue)) {
+                                displayValue = '--';
+                            } else if (typeof displayValue === 'number') {
+                                // 对于数字类型，保留一位小数并添加百分比符号
+                                displayValue = displayValue.toFixed(1) + '%';
+                            }
+                            return `${params.name}\n${displayValue}`;
+                        },
+                        fontSize: 8,
+                        color: '#333',
+                        fontWeight: 'normal'
+                    }
+                }
+            ]
+        };
+
+        // 渲染地图
+        myChart.setOption(option);
+
+        // 监听窗口大小变化，自动调整地图尺寸
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+    </script>
+</body>
+</html>
